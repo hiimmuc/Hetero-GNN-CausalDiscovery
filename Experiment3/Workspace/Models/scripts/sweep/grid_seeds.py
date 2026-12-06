@@ -1,4 +1,4 @@
-"""Multi-seed confirmation grid: 14 configs covering the 4 comparison tables
+"""Multi-seed confirmation grid: 16 configs covering the 4 comparison tables
 (see SEEDS_RERUN.md). Reuses grid_selective.build_grid() so tags/args match the
 main sweep exactly."""
 
@@ -21,6 +21,9 @@ KEEP = {
     "default_causal_fs0_mse_pre_gat",
     "multiple_causal_fs0_mse_pre_gat",
     "multiple_causal_fs1_mse_pre_gat",
+    # not in any table; kept for fs0 vs fs1 comparison
+    "default_causal_fs1_mse_pre_gat",
+    "default_ace_learnable_fs1_mse_pre_gat",
 }
 
 
