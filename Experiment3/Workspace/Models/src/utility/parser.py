@@ -14,6 +14,7 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).parent.parent))
 
 from configs.config import (
+    TEST_SIZE,
     ACE_WEIGHT_MODE,
     ADJ_TYPE,
     BATCH_SIZE,
@@ -73,6 +74,15 @@ def add_training_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--lr", type=float, default=LEARNING_RATE, help="Learning rate")
     parser.add_argument("--batch_size", type=int, default=BATCH_SIZE, help="Batch size")
     parser.add_argument("--epoch", type=int, default=NUM_EPOCHS, help="Number of epochs")
+    parser.add_argument(
+        "--test_size",
+        type=float,
+        default=TEST_SIZE,
+        help=(
+            "Single-split only: per-user fraction held out as test. 0 = no split: "
+            "train on all data and evaluate in-sample (no train-item exclusion)."
+        ),
+    )
     parser.add_argument(
         "--patience",
         type=int,

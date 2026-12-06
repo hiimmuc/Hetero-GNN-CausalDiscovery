@@ -40,23 +40,28 @@ def recall_at_k(r: list[int], k: int, all_pos_num: int) -> float:
     return np.sum(r) / all_pos_num if all_pos_num > 0 else 0.0
 
 
-def ndcg_at_k(r: list[int], k: int) -> float:
+def ndcg_at_k(r: list[int], k: int, all_pos_num: int | None = None) -> float:
     """
     Calculate NDCG at k.
 
     Args:
-        r: Binary relevance list
+        r: Binary relevance list (full ranking, sorted by score)
         k: Top-k value
+        all_pos_num: Total positives (ground truth). IDCG uses min(all_pos_num, k)
+            ideal hits, as in standard nDCG. Defaults to positives in r.
 
     Returns:
         NDCG at k
     """
     assert k >= 1
-    r = np.asarray(r)[:k]
+    r = np.asarray(r)
+    if all_pos_num is None:
+        all_pos_num = int(np.sum(r != 0))
+    r = r[:k]
 
     if r.size:
         dcg = np.sum(r / np.log2(np.arange(2, r.size + 2)))
-        idcg = np.sum([1 / np.log2(i + 2) for i in range(min(np.sum(r != 0), k))])
+        idcg = np.sum(1 / np.log2(np.arange(2, min(int(all_pos_num), k) + 2)))
         return dcg / idcg if idcg > 0 else 0.0
     return 0.0
 
@@ -139,7 +144,8 @@ def calculate_ranking_metrics(
     y_pred = np.array(y_pred)
 
     # Sort by prediction scores
-    sorted_indices = np.argsort(y_pred)[::-1]
+    # Stable descending sort: ties keep item-id order (no reversed-index bias)
+    sorted_indices = np.argsort(-y_pred, kind="stable")
     sorted_labels = y_true[sorted_indices]
 
     metrics = {}
@@ -148,7 +154,7 @@ def calculate_ranking_metrics(
     for k in k_values:
         metrics[f"precision@{k}"] = precision_at_k(sorted_labels, k)
         metrics[f"recall@{k}"] = recall_at_k(sorted_labels, k, n_pos)
-        metrics[f"ndcg@{k}"] = ndcg_at_k(sorted_labels, k)
+        metrics[f"ndcg@{k}"] = ndcg_at_k(sorted_labels, k, n_pos)
         metrics[f"hit@{k}"] = hit_at_k(sorted_labels, k)
 
     metrics["auc"] = auc(y_true, y_pred)

@@ -26,7 +26,6 @@ from configs.config import (
     NORMALIZE_INTERACTIONS,
     RANDOM_SEED,
     RATING_THRESHOLD,
-    TEST_SIZE,
 )
 from models.GHCF import GHCF
 from models.GHCF_ACE import GHCF_ACE
@@ -64,6 +63,7 @@ class EarlyStoppingHandler:
 
 
 class Trainer:
+    in_sample = False  # True for --test_size 0; CV FoldTrainer inherits the default
     """Trainer class for GHCF models."""
 
     def __init__(self, args):
@@ -107,7 +107,11 @@ class Trainer:
 
         # Create output directories
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        self.model_dir = Path(f"checkpoints/model_{timestamp}")
+        # run_tag / checkpoint_root keep parallel sweep workers from colliding.
+        run_tag = getattr(self.args, "run_tag", "") or ""
+        root = getattr(self.args, "checkpoint_root", "") or "checkpoints"
+        name = f"model_{run_tag}_{timestamp}" if run_tag else f"model_{timestamp}"
+        self.model_dir = Path(root) / name
         self.model_dir.mkdir(parents=True, exist_ok=True)
 
         # Setup logging
@@ -125,31 +129,17 @@ class Trainer:
     def _setup_data(self) -> None:
         """Load or create dataset."""
         data_path = DATABASE_PATH
-        interactions_hash = "_".join(sorted(self.args.interactions))
-        # Scope the cache to the active data subset (SET) so 25/35 never collide.
-        processed_data_dir = DATA_DIR / f"processed_{interactions_hash}"
-
-        if processed_data_dir.exists() and (processed_data_dir / "metadata.pkl").exists():
-            print(f"Loading processed data for interactions: {self.args.interactions}")
-            self.train_data, self.test_data, metadata = load_processed_data(processed_data_dir)
-            self.n_users = metadata["n_users"]
-            self.n_items = metadata["n_items"]
-            self.interaction_types = metadata["interaction_types"]
-
-            # Verify cached data matches requested interactions
-            if set(self.interaction_types) != set(self.args.interactions):
-                print("Cached interaction types don't match. Creating new dataset...")
-                self._create_new_dataset(data_path, processed_data_dir)
-        else:
-            print(f"Creating new dataset for interactions: {self.args.interactions}")
-            self._create_new_dataset(data_path, processed_data_dir)
+        # Always rebuild (~seconds): the shared cache ignores adj_type, test_size and the
+        # database bytes, and parallel workers would race to write it.
+        print(f"Creating dataset for interactions: {self.args.interactions}")
+        self._create_new_dataset(data_path)
 
         print("Dataset loaded:")
         print(f"  - Users: {self.n_users}")
         print(f"  - Items: {self.n_items}")
         print(f"  - Interaction types: {self.interaction_types}")
 
-    def _create_new_dataset(self, data_path: Path, processed_data_dir: Path) -> None:
+    def _create_new_dataset(self, data_path: Path) -> None:
         """Create new dataset."""
         # Interaction-target normalization is independent of feature
         # normalization; share the causal model's stats so RATING/VQ/SF targets
@@ -163,7 +153,7 @@ class Trainer:
         dataset = eHMIDataset(
             data_path=str(data_path),
             interaction_types=self.args.interactions,
-            test_size=TEST_SIZE,
+            test_size=self.args.test_size,
             adj_type=self.args.adj_type,
             random_state=RANDOM_SEED,
             normalize_interactions=normalize_interactions,
@@ -172,12 +162,15 @@ class Trainer:
 
         self.train_data = dataset.get_train_data()
         self.test_data = dataset.get_test_data()
+        # test_size 0 = no split: evaluate in-sample on the training interactions.
+        self.in_sample = self.args.test_size == 0
+        if self.in_sample:
+            self.test_data["interactions"] = self.train_data["interactions"]
         self.n_users = dataset.n_users
         self.n_items = dataset.n_items
         self.interaction_types = dataset.interaction_types
 
-        # Save processed data
-        dataset.save_processed_data(processed_data_dir)
+        dataset.save_processed_data(self.model_dir / "processed_data")
 
     def _create_model(self) -> None:
         """Create model based on arguments."""
@@ -467,7 +460,7 @@ class Trainer:
         metrics = self.batch_processor.evaluate_model(
             self.model,
             self.test_data["interactions"],
-            self.train_data["interactions"],
+            {} if self.in_sample else self.train_data["interactions"],  # no exclusion in-sample
             k_values,
             self.device,
             self.train_data,

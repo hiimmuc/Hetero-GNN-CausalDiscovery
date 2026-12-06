@@ -222,4 +222,8 @@ class BatchProcessor:
         # Average metrics across all users with positive items
         if all_metrics:
             return {key: np.mean([m[key] for m in all_metrics]) for key in all_metrics[0].keys()}
-        return {f"precision@{k}": 0.0 for k in k_values}
+        zero = {}
+        for k in k_values:
+            zero.update({f"{m}@{k}": 0.0 for m in ("precision", "recall", "ndcg", "hit")})
+        zero["auc"] = 0.5
+        return zero

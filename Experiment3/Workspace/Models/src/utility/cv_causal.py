@@ -24,6 +24,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import yaml
 
 from configs.config import (
     BASE_DIR,
@@ -65,13 +66,15 @@ def causal_fold_key(
 ) -> str:
     """Stable id for one (split params, causal config) combination.
 
-    ``causal_config`` bytes already cover n_sampling, prior knowledge, feature
-    lists and thresholds, so they need not be hashed separately.
+    ``causal_config`` bytes cover n_sampling, prior knowledge, feature lists and
+    thresholds; the input database bytes are hashed as well.
     """
     cfg_bytes = Path(causal_config_path).read_bytes()
     h = hashlib.sha1()
     h.update(f"{set_name}|{int(n_folds)}|{bool(stratified)}|{int(seed)}|".encode())
     h.update(cfg_bytes)
+    # Data bytes too: a rebuilt database must not reuse stale fold artifacts.
+    h.update(Path(yaml.safe_load(cfg_bytes)["data"]["input_file"]).read_bytes())
     return h.hexdigest()[:16]
 
 

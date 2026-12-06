@@ -1,8 +1,8 @@
 direct_model_fit,robust_model_fit
 "       DoF  DoF Baseline       chi2  ...         AIC         BIC    LogLik
-Value   59           110  60.929969  ...  121.880412  422.401611  0.059794
+Value   59           110  60.330178  ...  121.885085  424.234357  0.057457
 
 [1 rows x 14 columns]","       DoF  DoF Baseline        chi2  ...        AIC         BIC    LogLik
-Value   77           110  262.672354  ...  85.484451  297.327263  0.257775
+Value   76           110  240.676709  ...  87.541568  305.629568  0.229216
 
 [1 rows x 14 columns]"

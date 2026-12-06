@@ -140,9 +140,33 @@ def append_manifest(manifest_path: Path, record: dict) -> None:
         f.write(json.dumps(record) + "\n")
 
 
+MODE = "cv"  # set from --mode in main(); cv | single | nosplit
+
+
+def to_mode_args(cli_args: list, mode: str) -> list:
+    """Swap the grid's CV flags for the single-split / no-split equivalents."""
+    from grid import CV_COMMON_ARGS
+
+    if mode == "cv":
+        return cli_args
+    rest = list(cli_args)
+    for tok in ("--cv", "--stratified"):
+        rest.remove(tok)
+    for flag in ("--n_folds", "--cv_epochs"):
+        i = rest.index(flag)
+        del rest[i : i + 2]
+    # cv_epochs -> epoch; patience stays (EarlyStoppingHandler counts evals of 10 epochs).
+    epochs = CV_COMMON_ARGS[CV_COMMON_ARGS.index("--cv_epochs") + 1]
+    rest += ["--epoch", epochs]
+    if mode == "nosplit":
+        rest += ["--test_size", "0"]
+    return rest
+
+
 def find_cv_dir(tag: str, root: str = "checkpoints") -> str:
     root_path = Path(root) if Path(root).is_absolute() else MODELS_DIR / root
-    matches = sorted(root_path.glob(f"cv_{tag}_*"))
+    prefix = "cv" if MODE == "cv" else "model"
+    matches = sorted(root_path.glob(f"{prefix}_{tag}_*"))
     return str(matches[-1]) if matches else ""
 
 
@@ -210,13 +234,19 @@ def run_one(
         overall_bar.update(1)
         return
 
-    results_path = Path(cv_dir) / "cv_results.json"
     try:
-        with open(results_path) as f:
-            cv_results = json.load(f)
+        if MODE == "cv":
+            with open(Path(cv_dir) / "cv_results.json") as f:
+                cv_results = json.load(f)
+            record["mean_metrics"] = cv_results["mean_metrics"]
+            record["std_metrics"] = cv_results["std_metrics"]
+        else:  # single run: best-epoch metrics play the role of mean_metrics
+            with open(Path(cv_dir) / "results.json") as f:
+                res = json.load(f)
+            record["mean_metrics"] = res["best_metrics"]
+            record["final_metrics"] = res["final_metrics"]
+            record["std_metrics"] = None
         record["status"] = "ok"
-        record["mean_metrics"] = cv_results["mean_metrics"]
-        record["std_metrics"] = cv_results["std_metrics"]
     except Exception as exc:
         record["status"] = "failed"
         record["mean_metrics"] = None
@@ -240,9 +270,22 @@ def main():
     parser.add_argument(
         "--grid_module",
         type=str,
-        default="grid",
-        help="Module (in this dir) exposing build_grid(), e.g. full (default) or selective",
+        default="selective",
+        help="Suffix of grid_<name>.py (in this dir) exposing build_grid()",
     )
+    parser.add_argument(
+        "--shard",
+        type=str,
+        default=None,
+        help="i/n: run only every n-th grid config starting at i (0-based), for multi-machine sweeps",
+    )
+    parser.add_argument(
+        "--mode",
+        choices=["cv", "single", "nosplit"],
+        default="cv",
+        help="cv: 5-fold CV; single: one per-user 80/20 split; nosplit: train+eval on all data (in-sample)",
+    )
+    parser.add_argument("--seed", type=int, default=None, help="Sets EHMI_SEED (CV split, init, per-fold causal key)")
     parser.add_argument("--dry_run", action="store_true")
     parser.add_argument(
         "--skip_causal_precompute",
@@ -250,11 +293,20 @@ def main():
         help="Don't run the up-front per-fold causal discovery (folds build lazily)",
     )
     args = parser.parse_args()
+    if args.seed is not None:
+        os.environ["EHMI_SEED"] = str(args.seed)  # inherited by precompute + worker subprocesses
 
     build_grid = importlib.import_module("grid_" + args.grid_module).build_grid
+    global MODE
+    MODE = args.mode
     grid = build_grid()
+    for c in grid:
+        c["cli_args"] = to_mode_args(c["cli_args"], MODE)
     if args.limit:
         grid = grid[: args.limit]
+    if args.shard:
+        i, n = map(int, args.shard.split("/"))
+        grid = grid[i::n]
 
     if args.dry_run:
         print(f"Planned configs: {len(grid)}")
@@ -263,7 +315,7 @@ def main():
         print("  ...")
         return
 
-    if not args.skip_causal_precompute:
+    if MODE == "cv" and not args.skip_causal_precompute:
         precompute_fold_causal(grid)
 
     sweep_id = args.sweep_id or time.strftime("%Y%m%d_%H%M%S")
