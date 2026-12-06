@@ -91,10 +91,32 @@ def load_ehmi_lookup() -> pd.DataFrame:
     return df.drop_duplicates(subset="Condition", keep="first").set_index("Condition")
 
 
+def fill_bfi_scores(df: pd.DataFrame) -> pd.DataFrame:
+    """Fill empty BFI-O/C/E/A/N from the raw BFI items (C3.xlsx has none cached).
+
+    Formulas replicate those verified against every other response file; note
+    O reuses item 5 and E uses items 1+5, which differs from standard BFI-10
+    scoring but is what the existing scores in the other files follow.
+    """
+    i = lambda k: df[f"BFI Item-{k}"]
+    calc = {
+        "O": 6 - i(5) + i(10),
+        "C": 6 - i(3) + i(8),
+        "E": 6 - i(1) + i(5),
+        "A": i(2) + 6 - i(7),
+        "N": 6 - i(4) + i(9),
+    }
+    for t, v in calc.items():
+        df[f"BFI-{t}"] = df[f"BFI-{t}"].fillna(v)
+    return df
+
+
 def load_responses(testids) -> dict:
     """QuestionnaireResponses/C*.xlsx for the given TestIDs, keyed by TestID."""
     return {
-        testid: pd.read_excel(DATA_DIR / "QuestionnaireResponses" / f"{testid}.xlsx")
+        testid: fill_bfi_scores(
+            pd.read_excel(DATA_DIR / "QuestionnaireResponses" / f"{testid}.xlsx")
+        )
         for testid in testids
     }
 
