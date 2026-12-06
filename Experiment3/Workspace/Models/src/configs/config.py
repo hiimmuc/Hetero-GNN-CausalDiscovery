@@ -2,6 +2,7 @@
 Configuration settings for the model, training, and evaluation
 """
 
+import os
 from pathlib import Path
 
 import torch
@@ -103,7 +104,7 @@ LEARNING_RATE = 0.001
 WEIGHT_DECAY = 1e-4  # 1e-5 → 1e-4; stronger L2 for small dataset
 EARLY_STOP_PATIENCE = 20  # 100 → 50; small data converges (or overfits) fast
 EVAL_INTERVAL = 10  # Evaluate on the test set every N epochs
-RANDOM_SEED = 42
+RANDOM_SEED = int(os.environ.get("EHMI_SEED", 42))  # EHMI_SEED env overrides (multi-seed sweeps)
 TEST_SIZE = 0.2
 RATING_THRESHOLD = 0.0  # Threshold for positive ratings (after normalization)
 

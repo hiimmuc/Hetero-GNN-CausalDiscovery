@@ -144,7 +144,8 @@ def calculate_ranking_metrics(
     y_pred = np.array(y_pred)
 
     # Sort by prediction scores
-    sorted_indices = np.argsort(y_pred)[::-1]
+    # Stable descending sort: ties keep item-id order (no reversed-index bias)
+    sorted_indices = np.argsort(-y_pred, kind="stable")
     sorted_labels = y_true[sorted_indices]
 
     metrics = {}

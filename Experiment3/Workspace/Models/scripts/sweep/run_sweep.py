@@ -285,6 +285,7 @@ def main():
         default="cv",
         help="cv: 5-fold CV; single: one per-user 80/20 split; nosplit: train+eval on all data (in-sample)",
     )
+    parser.add_argument("--seed", type=int, default=None, help="Sets EHMI_SEED (CV split, init, per-fold causal key)")
     parser.add_argument("--dry_run", action="store_true")
     parser.add_argument(
         "--skip_causal_precompute",
@@ -292,6 +293,8 @@ def main():
         help="Don't run the up-front per-fold causal discovery (folds build lazily)",
     )
     args = parser.parse_args()
+    if args.seed is not None:
+        os.environ["EHMI_SEED"] = str(args.seed)  # inherited by precompute + worker subprocesses
 
     build_grid = importlib.import_module("grid_" + args.grid_module).build_grid
     global MODE
