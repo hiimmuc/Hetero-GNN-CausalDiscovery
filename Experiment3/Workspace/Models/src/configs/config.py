@@ -106,6 +106,7 @@ EARLY_STOP_PATIENCE = 20  # 100 → 50; small data converges (or overfits) fast
 EVAL_INTERVAL = 10  # Evaluate on the test set every N epochs
 RANDOM_SEED = int(os.environ.get("EHMI_SEED", 42))  # EHMI_SEED env overrides (multi-seed sweeps)
 TEST_SIZE = 0.2
+SELECTION_METRIC = "ndcg@5"  # metric for best-epoch selection, early stopping, best-fold
 RATING_THRESHOLD = 0.0  # Threshold for positive ratings (after normalization)
 
 # Loss mode for the RATING task (BFI/VOICE_QUALITY/SUBJECTIVE_FEELING are always

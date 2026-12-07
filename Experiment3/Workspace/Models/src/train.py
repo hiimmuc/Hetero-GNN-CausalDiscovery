@@ -26,6 +26,7 @@ from configs.config import (
     NORMALIZE_INTERACTIONS,
     RANDOM_SEED,
     RATING_THRESHOLD,
+    SELECTION_METRIC,
 )
 from models.GHCF import GHCF
 from models.GHCF_ACE import GHCF_ACE
@@ -355,7 +356,7 @@ class Trainer:
 
             start_epoch = checkpoint["epoch"] + 1
             self.best_metrics = checkpoint.get("metrics", {})
-            self.best_score = self.best_metrics.get("recall@10", float("-inf"))
+            self.best_score = self.best_metrics.get(SELECTION_METRIC, float("-inf"))
 
             return start_epoch
 
@@ -589,7 +590,7 @@ class Trainer:
 
         print(
             f"Epoch {epoch:4d} | Total Loss: {train_loss:.4f} | {individual_loss_str} | "
-            f"Recall@10: {current_score:.4f} | LR: {current_lr:.6f}{weight_str}{ace_str} | "
+            f"{SELECTION_METRIC}: {current_score:.4f} | LR: {current_lr:.6f}{weight_str}{ace_str} | "
             f"Time: {epoch_time:.2f}s"
         )
 
@@ -623,7 +624,7 @@ class Trainer:
                 self.log_metrics(epoch, train_loss, individual_losses, eval_metrics)
 
                 # Check for best model
-                current_score = eval_metrics.get("recall@10", 0.0)
+                current_score = eval_metrics.get(SELECTION_METRIC, 0.0)
                 is_best = current_score > self.best_score
 
                 if is_best:

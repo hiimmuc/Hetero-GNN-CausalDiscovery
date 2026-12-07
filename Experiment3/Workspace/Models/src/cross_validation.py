@@ -20,6 +20,7 @@ from configs.config import (
     NORMALIZE_INTERACTIONS,
     NUM_EPOCHS,
     RANDOM_SEED,
+    SELECTION_METRIC,
 )
 from sklearn.model_selection import KFold, StratifiedKFold
 from train import Trainer
@@ -546,8 +547,8 @@ class CrossValidationTrainer:
             aggregated["mean_metrics"][metric_name] = np.mean(values)
             aggregated["std_metrics"][metric_name] = np.std(values)
 
-        # Find best and worst folds based on primary metric (recall@10)
-        primary_metric = "recall@10"
+        # Find best and worst folds based on primary metric (SELECTION_METRIC)
+        primary_metric = SELECTION_METRIC
         if primary_metric in metric_names:
             primary_values = [fold["best_metrics"][primary_metric] for fold in self.fold_results]
             aggregated["best_fold"] = int(np.argmax(primary_values))
@@ -847,7 +848,7 @@ class FoldTrainer(Trainer):
                 self.log_metrics(epoch, train_loss, individual_losses, eval_metrics)
 
                 # Check for best model
-                current_score = eval_metrics.get("recall@10", 0.0)
+                current_score = eval_metrics.get(SELECTION_METRIC, 0.0)
                 is_best = current_score > self.best_score
 
                 if is_best:
