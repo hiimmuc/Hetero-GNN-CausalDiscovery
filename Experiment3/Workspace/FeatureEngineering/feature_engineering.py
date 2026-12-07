@@ -92,22 +92,23 @@ def load_ehmi_lookup() -> pd.DataFrame:
 
 
 def fill_bfi_scores(df: pd.DataFrame) -> pd.DataFrame:
-    """Fill empty BFI-O/C/E/A/N from the raw BFI items (C3.xlsx has none cached).
+    """Recompute BFI-O/C/E/A/N from the raw BFI-10 items (Rammstedt & John, 2007).
 
-    Formulas replicate those verified against every other response file; note
-    O reuses item 5 and E uses items 1+5, which differs from standard BFI-10
-    scoring but is what the existing scores in the other files follow.
+    Items 1, 3, 4, 5, 7 are reverse-scored (6 - x). Each trait is the SUM of its two
+    items (range 2-10), as in the raw files. The cached scores in the response files
+    are ignored: C3.xlsx has none, and the others scored Extraversion with item 5
+    instead of item 6.
     """
     i = lambda k: df[f"BFI Item-{k}"]
     calc = {
         "O": 6 - i(5) + i(10),
         "C": 6 - i(3) + i(8),
-        "E": 6 - i(1) + i(5),
+        "E": 6 - i(1) + i(6),
         "A": i(2) + 6 - i(7),
         "N": 6 - i(4) + i(9),
     }
     for t, v in calc.items():
-        df[f"BFI-{t}"] = df[f"BFI-{t}"].fillna(v)
+        df[f"BFI-{t}"] = v
     return df
 
 
