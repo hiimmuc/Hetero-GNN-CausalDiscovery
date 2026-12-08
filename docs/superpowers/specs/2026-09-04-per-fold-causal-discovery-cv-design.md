@@ -207,7 +207,7 @@ for each fold i:
 - `--cv_causal_jobs` (int, default `CV_CAUSAL_JOBS`) — passed through when a CV
   run has to build a missing fold in place
 
-`scripts/sweep/run_sweep.py`, `run_optuna.py`:
+`scripts/sweep/run_sweep.py` (`run_optuna.py` since removed):
 - `--skip_causal_precompute` (`store_true`) — don't run the up-front precompute
 
 ### Outputs / bookkeeping

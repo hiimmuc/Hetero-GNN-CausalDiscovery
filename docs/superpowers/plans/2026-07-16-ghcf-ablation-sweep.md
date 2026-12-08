@@ -1,3 +1,5 @@
+> **Historical.** `grid.py`, `run_optuna.py`, `search_space.py` and `SEEDS_RERUN.md` described here were removed; the sweep now uses `scripts/sweep/grid_selective.py` + `v3.sh` (see `src/README.md`, "Sweeps").
+
 # GHCF Ablation Sweep Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
