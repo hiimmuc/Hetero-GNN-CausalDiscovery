@@ -1,15 +1,15 @@
 #!/bin/bash
 # Sweep v3 driver, run from namdp15-d. Usage: v3.sh <prep|start|status|stop|collect> [machine ...]
-# Default machines: all five. Plan: plan_v3/<machine>/<mode>.tags (see plan_v3.py).
+# Default machines: all four. Plan: plan_v3/<machine>/<mode>.tags (see plan_v3.py).
 set -u
 declare -A REPO=( [namdp15-d]="Workspace/Personal/IEEE-TAC/workspace/APMV-exp3-v3"
   [namdp15-d1]="Workspace/Personal/APMV-exp3-v3" [datbq4-d]="Workspace/Personal/APMV-exp3-v3"
-  [huylh5-d]="Workspace/Personal/APMV-exp3-v3" [anhdh35-d]="Workspace/Personal/APMV-exp3-v3" )
+  [anhdh35-d]="Workspace/Personal/APMV-exp3-v3" )
 declare -A PYBIN=( [namdp15-d]="~/miniconda3/envs/eHMI/bin" [namdp15-d1]="~/Workspace/Personal/APMV-exp3/.venv/bin"
-  [datbq4-d]="~/miniconda3/envs/eHMI/bin" [huylh5-d]="~/miniconda3/envs/eHMI/bin" [anhdh35-d]="~/miniconda3/envs/eHMI/bin" )
-declare -A WORKERS=( [namdp15-d]=10 [namdp15-d1]=10 [datbq4-d]=10 [huylh5-d]=10 [anhdh35-d]=20 )
+  [datbq4-d]="~/miniconda3/envs/eHMI/bin" [anhdh35-d]="~/miniconda3/envs/eHMI/bin" )
+declare -A WORKERS=( [namdp15-d]=10 [namdp15-d1]=10 [datbq4-d]=10 [anhdh35-d]=20 )
 M=Experiment3/Workspace/Models
-cmd=${1:?usage}; shift; machines=${*:-namdp15-d namdp15-d1 datbq4-d huylh5-d anhdh35-d}
+cmd=${1:?usage}; shift; machines=${*:-namdp15-d namdp15-d1 datbq4-d anhdh35-d}
 run() { local m=$1; shift; if [ "$m" = namdp15-d ]; then bash -c "$*"; else ssh -o BatchMode=yes "$m" "$*"; fi; }
 SRC="$(cd "$(dirname "$0")/../../../../.." && pwd)"   # local worktree root
 

@@ -22,7 +22,6 @@ graphviz
 pyyaml
 
 # Hyperparameter search
-optuna>=3.5.0
 
 # PyTorch and related packages (CUDA 13.0)
 --extra-index-url https://download.pytorch.org/whl/cu130

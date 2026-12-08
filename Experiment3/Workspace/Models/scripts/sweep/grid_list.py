@@ -1,5 +1,5 @@
 """Grid restricted/ordered by the tags in $GRID_TAGS_FILE (one tag per line).
-Used by dispatch_v3.sh to give each machine its share of grid_selective."""
+Used by v3.sh to give each machine its share of grid_selective."""
 
 import os
 

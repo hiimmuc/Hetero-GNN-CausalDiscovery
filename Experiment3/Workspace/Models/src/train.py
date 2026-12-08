@@ -16,7 +16,6 @@ from configs.config import (
     BPR_LAMBDA,
     BPR_NUM_NEG,
     CAUSAL_MODEL_PATH,
-    DATA_DIR,
     DATABASE_PATH,
     DEVICE,
     EVAL_INTERVAL,
@@ -36,7 +35,7 @@ from torch.optim.lr_scheduler import CosineAnnealingLR
 from torch.utils.tensorboard import SummaryWriter
 from tqdm.auto import tqdm
 from utility.batch_processing import BatchProcessor
-from utility.dataloader import eHMIDataset, load_processed_data
+from utility.dataloader import eHMIDataset
 from utility.gradnorm import GradNorm
 from utility.helper import load_interaction_norm_stats, resolve_causal_paths, set_seed
 
@@ -610,7 +609,7 @@ class Trainer:
             print(f"\nEpoch {epoch + 1}/{self.args.epoch}")
 
             # Training
-            train_loss, individual_losses, current_weights = self.train_epoch(epoch + 1)
+            train_loss, individual_losses, _ = self.train_epoch(epoch + 1)
             self.update_histories(train_loss, individual_losses)
 
             # Update learning rate scheduler

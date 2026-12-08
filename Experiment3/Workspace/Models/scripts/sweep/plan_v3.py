@@ -9,7 +9,7 @@ import json
 import sys
 from pathlib import Path
 
-MACHINES = {"namdp15-d": 1.3, "namdp15-d1": 1.0, "datbq4-d": 1.0, "huylh5-d": 1.0, "anhdh35-d": 2.0}
+MACHINES = {"namdp15-d": 1.3, "namdp15-d1": 1.0, "datbq4-d": 1.0, "anhdh35-d": 2.0}
 MODES = ("cv", "single", "nosplit")
 
 v2 = Path(sys.argv[1])

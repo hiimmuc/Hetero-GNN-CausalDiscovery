@@ -145,18 +145,17 @@ MODE = "cv"  # set from --mode in main(); cv | single | nosplit
 
 def to_mode_args(cli_args: list, mode: str) -> list:
     """Swap the grid's CV flags for the single-split / no-split equivalents."""
-    from grid import CV_COMMON_ARGS
-
     if mode == "cv":
         return cli_args
     rest = list(cli_args)
     for tok in ("--cv", "--stratified"):
         rest.remove(tok)
-    for flag in ("--n_folds", "--cv_epochs"):
-        i = rest.index(flag)
-        del rest[i : i + 2]
+    i = rest.index("--n_folds")
+    del rest[i : i + 2]
     # cv_epochs -> epoch; patience stays (EarlyStoppingHandler counts evals of 10 epochs).
-    epochs = CV_COMMON_ARGS[CV_COMMON_ARGS.index("--cv_epochs") + 1]
+    i = rest.index("--cv_epochs")
+    epochs = rest[i + 1]
+    del rest[i : i + 2]
     rest += ["--epoch", epochs]
     if mode == "nosplit":
         rest += ["--test_size", "0"]

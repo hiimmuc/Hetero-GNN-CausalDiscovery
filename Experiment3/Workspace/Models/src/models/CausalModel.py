@@ -11,7 +11,6 @@ This module provides a comprehensive causal analysis framework including:
 """
 
 import logging
-import os
 from pathlib import Path
 
 import graphviz
@@ -748,78 +747,6 @@ class CausalModel:
 
         logger.info(f"Model saved to {output_dir}")
 
-    def load_model(self, model_path: str | None = None) -> None:
-        """
-        Load a previously saved model.
-
-        Parameters:
-        model_path (str, optional): Path to the saved model. If None, uses config path.
-        """
-        if model_path is None:
-            model_path = self.config["inference"]["model_path"]
-
-        if not os.path.exists(model_path):
-            raise FileNotFoundError(f"Model file not found: {model_path}")
-
-        # Try to load complete model data first
-        try:
-            model_data = np.load(model_path, allow_pickle=True).item()
-            if isinstance(model_data, dict) and "adjacency_matrix" in model_data:
-                self.adjacency_matrix = model_data["adjacency_matrix"]
-
-                # Load causal order if available
-                if "causal_order" in model_data and model_data["causal_order"] is not None:
-                    # Create a mock model object to store causal order
-                    if self.model is None:
-                        self.model = type("MockModel", (), {})()
-                    self.model.causal_order_ = model_data["causal_order"]
-
-                # Load features if available
-                if "features" in model_data and model_data["features"] is not None:
-                    self.features = model_data["features"]
-
-                logger.info(f"Complete model data loaded from {model_path}")
-            else:
-                # Fallback to loading just adjacency matrix
-                self.adjacency_matrix = model_data
-                logger.info(f"Adjacency matrix loaded from {model_path}")
-        except (ValueError, AttributeError):
-            # Fallback to loading just adjacency matrix
-            self.adjacency_matrix = np.load(model_path)
-            logger.info(f"Adjacency matrix loaded from {model_path}")
-
-        # Try to load causal order from separate file if not loaded yet
-        if self.model is None or not hasattr(self.model, "causal_order_"):
-            causal_order_path = (
-                str(model_path)
-                .replace("_model_data.npy", "_causal_order.npy")
-                .replace("_adjacency_matrix.npy", "_causal_order.npy")
-            )
-            if os.path.exists(causal_order_path):
-                try:
-                    causal_order = np.load(causal_order_path)
-                    if self.model is None:
-                        self.model = type("MockModel", (), {})()
-                    self.model.causal_order_ = causal_order
-                    logger.info(f"Causal order loaded from {causal_order_path}")
-                except Exception as e:
-                    logger.warning(f"Could not load causal order from {causal_order_path}: {e}")
-
-        # Try to load normalization statistics from separate file
-        normalization_stats_path = (
-            str(model_path)
-            .replace("_model_data.npy", "_normalization_stats.csv")
-            .replace("_adjacency_matrix.npy", "_normalization_stats.csv")
-        )
-        if os.path.exists(normalization_stats_path):
-            try:
-                self.normalization_stats = pd.read_csv(normalization_stats_path)
-                logger.info(f"Normalization statistics loaded from {normalization_stats_path}")
-            except Exception as e:
-                logger.warning(
-                    f"Could not load normalization statistics from {normalization_stats_path}: {e}"
-                )
-
     def predict(self, input_values: dict[str, float]) -> dict[str, float]:
         """
         Perform causal inference given input values.
@@ -969,38 +896,6 @@ class CausalModel:
 
         # Print model-fit statistics (chi2, CFI, RMSEA, AIC/BIC, ...)
         self.print_model_fit()
-
-    def get_normalization_stats(self) -> pd.DataFrame | None:
-        """
-        Get normalization statistics if available.
-
-        Returns:
-        Optional[pd.DataFrame]: DataFrame with normalization statistics or None if not available.
-        """
-        return getattr(self, "normalization_stats", None)
-
-    def export_normalization_stats(self, output_path: str | None = None) -> str:
-        """
-        Export normalization statistics to CSV file.
-
-        Parameters:
-        output_path (str, optional): Custom path for output file. If None, uses default path.
-
-        Returns:
-        str: Path to the exported file.
-        """
-        if not hasattr(self, "normalization_stats"):
-            raise ValueError(
-                "No normalization statistics available. Data must be normalized first."
-            )
-
-        if output_path is None:
-            output_dir = Path(self.config["data"]["output_dir"]) / "results"
-            output_path = output_dir / "normalization_statistics.csv"
-
-        self.normalization_stats.to_csv(output_path, index=False)
-        logger.info(f"Normalization statistics exported to: {output_path}")
-        return str(output_path)
 
     def print_normalization_stats(self) -> None:
         """Print normalization statistics in a formatted table."""

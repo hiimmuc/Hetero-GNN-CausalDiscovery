@@ -58,7 +58,6 @@ class GradNorm:
 
         # Track initial losses for relative loss computation
         self.initial_losses = None
-        self.step_count = 0
 
     def compute_gradnorm_weights(
         self,
@@ -77,8 +76,6 @@ class GradNorm:
         Returns:
             Updated task weights dictionary
         """
-        self.step_count += 1
-
         # Store initial losses for relative loss computation
         if self.initial_losses is None:
             self.initial_losses = {task: loss.item() for task, loss in task_losses.items()}

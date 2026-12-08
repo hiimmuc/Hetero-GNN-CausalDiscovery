@@ -238,6 +238,18 @@ Requirements include PyTorch and PyTorch Geometric (with `torch-scatter` and
 matplotlib/seaborn, and the causal-discovery stack (`lingam`, `joblib`,
 `graphviz`, `pyyaml`).
 
+## Sweeps
+
+`scripts/sweep/` (run from `Models/`):
+
+- `grid_selective.py` — 99-config ablation grid (`build_grid()`); `grid_seeds.py` /
+  `grid_list.py` select subsets of it (`$GRID_TAGS_FILE` for the latter).
+- `run_sweep.py --grid_module <name> --mode cv|single|nosplit [--seed N --workers N --shard i/n]`
+  — GPU-aware worker pool; resumes from `checkpoints/sweep_<id>/manifest.jsonl`.
+- `plan_v3.py` + `v3.sh prep|start|status|stop|collect` — static multi-machine split
+  (`plan_v3/<machine>/<mode>.tags`) and driver for the v3 sweep (selection metric
+  `SELECTION_METRIC` in `config.py`).
+
 ## Reference
 
 The GHCF architecture is adapted from Chen et al., "Graph Heterogeneous

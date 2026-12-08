@@ -834,7 +834,7 @@ class FoldTrainer(Trainer):
             epoch_start_time = time.time()
 
             # Training
-            train_loss, individual_losses, current_weights = self.train_epoch(epoch + 1)
+            train_loss, individual_losses, _ = self.train_epoch(epoch + 1)
             self.update_histories(train_loss, individual_losses)
 
             # Update learning rate scheduler

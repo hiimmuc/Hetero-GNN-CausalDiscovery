@@ -1,6 +1,5 @@
-"""Multi-seed confirmation grid: 16 configs covering the 4 comparison tables
-(see SEEDS_RERUN.md). Reuses grid_selective.build_grid() so tags/args match the
-main sweep exactly."""
+"""Multi-seed confirmation grid: 16 configs covering the 4 comparison tables.
+Reuses grid_selective.build_grid() so tags/args match the main sweep exactly."""
 
 from grid_selective import build_grid as _full
 

@@ -94,10 +94,6 @@ def fold_artifact_npy(key: str, fold_idx: int) -> Path:
     return fold_dir(key, fold_idx) / "models" / ROBUST_NPY
 
 
-def fold_norm_stats_csv(key: str, fold_idx: int) -> Path:
-    return fold_dir(key, fold_idx) / "models" / NORM_STATS_CSV
-
-
 # --------------------------------------------------------------------------- #
 # lockfile (atomic O_CREAT|O_EXCL, steal when stale)
 # --------------------------------------------------------------------------- #

@@ -35,6 +35,5 @@ dependencies:
           - tqdm
           - pyyaml
           - joblib
-          - optuna
           - graphviz
           - lingam

@@ -14,7 +14,6 @@ import torch
 BASE_DIR = Path(__file__).resolve().parents[2]
 SET = "35"  # Set to "25" for the 25-participant subset, or "35" for all participants
 DATA_DIR = BASE_DIR / "data" / SET
-DATA_INTERACTIONS_DIR = DATA_DIR / "interactions"
 
 # Data settings
 DATABASE_PATH = DATA_DIR / "database.xlsx"

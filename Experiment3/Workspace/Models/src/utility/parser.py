@@ -286,7 +286,7 @@ def add_cv_arguments(parser: argparse.ArgumentParser) -> None:
         help=(
             "Root directory under which the CV output directory "
             "({checkpoint_root}/cv_{run_tag}_{timestamp}/) is created. "
-            "Lets sweep drivers nest a study's runs (e.g. checkpoints/optuna_full35/ckpt/) "
+            "Lets sweep drivers nest a study's runs "
             "instead of dumping directly into checkpoints/."
         ),
     )
