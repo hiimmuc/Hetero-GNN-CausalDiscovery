@@ -24,12 +24,12 @@ for m in $machines; do
     if [ "${PYBIN[$m]}" != "${PYBIN[namdp15-d1]}" ]; then
       run $m "test -x $py/python" || { rsync -a ~/miniconda3/envs/eHMI/ "$m:miniconda3/envs/eHMI/"; rsync -a --exclude __pycache__ ~/.local/lib/python3.10/site-packages/ "$m:.local/lib/python3.10/site-packages/"; }
     fi
-    run $m "cd $hr/$M && PATH=$py:\$PATH python -c 'import torch,lingam;print(torch.cuda.is_available())' && md5sum data/35/database.xlsx data/35/database_similarity.xlsx data/25/database.xlsx data/25/database_similarity.xlsx causal_outputs/models/*normalization_stats.csv src/configs/causal_config.yaml | md5sum" ;;
+    run $m "cd $hr/$M && PATH=$py:\$PATH python -c 'import torch,lingam;print(torch.cuda.is_available())' && md5sum data/35/database.xlsx data/35/database_similarity.xlsx data/25/database.xlsx data/25/database_similarity.xlsx causal_outputs/models/*normalization_stats.csv causal_outputs/models/*.npy src/configs/causal_config.yaml | md5sum" ;;
   start)
     tot=0; for mode in cv single nosplit; do n=$(wc -l < "$SRC/$M/scripts/sweep/plan_v3/$m/$mode.tags"); eval "n_$mode=$n"; tot=$((tot+n)); done
     for mode in cv single nosplit; do
       eval "n=\$n_$mode"; w=$(( (WORKERS[$m]*n + tot/2) / tot )); [ $w -lt 1 ] && w=1
-      run $m "cd $hr/$M && export PATH=$py:\$PATH GRID_TAGS_FILE=scripts/sweep/plan_v3/$m/$mode.tags && nohup python scripts/sweep/run_sweep.py --grid_module list --mode $mode --sweep_id v3_${mode}_$m --workers $w > sweep_v3_${mode}.out 2>&1 < /dev/null &"
+      run $m "cd $hr/$M && export PATH=$py:\$PATH GRID_TAGS_FILE=scripts/sweep/plan_v3/$m/$mode.tags; nohup python scripts/sweep/run_sweep.py --grid_module list --mode $mode --sweep_id v3_${mode}_$m --workers $w > sweep_v3_${mode}.out 2>&1 < /dev/null &"
       echo "  $mode: $n configs, $w workers"
     done ;;
   status)

@@ -1,0 +1,2074 @@
+Sweep dir: /home/namdp15/Workspace/Personal/IEEE-TAC/workspace/APMV-exp3-v3/Experiment3/Workspace/Models/checkpoints/sweep_v3_single_namdp15-d
+Total: 27  Already done: 0  Pending: 27
+Workers: 4  Threads/worker: 8
+sweep:   0%|          | 0/27 [00:00<?, ?it/s]
+[A
+
+[A[A
+
+
+[A[A[A
+
+
+
+[A[A[A[A
+[w0] idle[A
+[w0] idle[A
+
+[w1] idle[A[A
+
+[w1] idle[A[A
+
+
+[w2] idle[A[A[A
+
+
+[w2] idle[A[A[A
+
+
+
+[w3] idle[A[A[A[A
+
+
+
+[w3] idle[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.0m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.0m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.0m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.0m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.0m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.0m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.0m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.0m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.1m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.1m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.1m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.1m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.1m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.1m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.1m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.1m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.1m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.1m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.1m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.1m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.1m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.1m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.1m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.1m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.1m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.1m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.1m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.1m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.1m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.1m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.1m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.1m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.2m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.2m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.2m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.2m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.2m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.2m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.2m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.2m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.2m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.2m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.2m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.2m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.2m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.2m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.2m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.2m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.2m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.2m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.2m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.2m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.2m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.2m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.2m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.2m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.3m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.3m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.3m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.3m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.3m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.3m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.3m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.3m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.3m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.3m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.3m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.3m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.3m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.3m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.3m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.3m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.3m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.3m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.3m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.3m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.3m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.3m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.3m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.3m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.4m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.4m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.4m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.4m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.4m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.4m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.4m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.4m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.4m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.4m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.4m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.4m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.4m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.4m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.4m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.4m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.4m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.4m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.4m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.4m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.4m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.4m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.4m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.4m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.5m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.5m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.5m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.5m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.5m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.5m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.5m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.5m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.5m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.5m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.5m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.5m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.5m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.5m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.5m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.5m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.5m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.5m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.5m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.5m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.5m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.5m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.5m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.5m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.6m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.6m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.6m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.6m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.6m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.6m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.6m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.6m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.6m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.6m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.6m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.6m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.6m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.6m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.6m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.6m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.6m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.6m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.6m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.6m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.6m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.6m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.6m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.6m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.7m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.7m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.7m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.7m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.7m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.7m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.7m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.7m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.7m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.7m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.7m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.7m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.7m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.7m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.7m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.7m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.7m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.7m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.7m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.7m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.7m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.7m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.7m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.7m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.8m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.8m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.8m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.8m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.8m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.8m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.8m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.8m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.8m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.8m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.8m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.8m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.8m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.8m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.8m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.8m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.8m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.8m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.8m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.8m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.8m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.8m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.8m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.8m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.9m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.9m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.9m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.9m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.9m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.9m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.9m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.9m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.9m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.9m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.9m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.9m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.9m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.9m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.9m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.9m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.9m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (0.9m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.9m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (0.9m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.9m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (0.9m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.9m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (0.9m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.0m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.0m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.0m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.0m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.0m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.0m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.0m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.0m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.0m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.0m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.0m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.0m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.0m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.0m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.0m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.0m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.0m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.0m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.0m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.0m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.0m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.0m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.0m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.0m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.1m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.1m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.1m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.1m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.1m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.1m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.1m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.1m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.1m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.1m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.1m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.1m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.1m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.1m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.1m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.1m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.1m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.1m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.1m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.1m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.1m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.1m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.1m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.1m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.2m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.2m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.2m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.2m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.2m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.2m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.2m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.2m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.2m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.2m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.2m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.2m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.2m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.2m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.2m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.2m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.2m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.2m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.2m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.2m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.2m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.2m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.2m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.2m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.3m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.3m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.3m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.3m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.3m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.3m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.3m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.3m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.3m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.3m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.3m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.3m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.3m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.3m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.3m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.3m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.3m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.3m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.3m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.3m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.3m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.3m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.3m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.3m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.4m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.4m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.4m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.4m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.4m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.4m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.4m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.4m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.4m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.4m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.4m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.4m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.4m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.4m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.4m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.4m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.4m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.4m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.4m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.4m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.4m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.4m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.4m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.4m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.5m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.5m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.5m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.5m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.5m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.5m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.5m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.5m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.5m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.5m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.5m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.5m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.5m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.5m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.5m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.5m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.5m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.5m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.5m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.5m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.5m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.5m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.5m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.5m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.6m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.6m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.6m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.6m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.6m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.6m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.6m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.6m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.6m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.6m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.6m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.6m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.6m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.6m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.6m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.6m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.6m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.6m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.6m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.6m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.6m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.6m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.6m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.6m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.7m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.7m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.7m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.7m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.7m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.7m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.7m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.7m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.7m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.7m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.7m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.7m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.7m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.7m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.7m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.7m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.7m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.7m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.7m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.7m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.7m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.7m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.7m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.7m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.8m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.8m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.8m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.8m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.8m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.8m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.8m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.8m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.8m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.8m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.8m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.8m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.8m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.8m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.8m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.8m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.8m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.8m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.8m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.8m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.8m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.8m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.8m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.8m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.9m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.9m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.9m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.9m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.9m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.9m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.9m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.9m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.9m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.9m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.9m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.9m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.9m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.9m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.9m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.9m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.9m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (1.9m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.9m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (1.9m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.9m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (1.9m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.9m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (1.9m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.0m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.0m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.0m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.0m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.0m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.0m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.0m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.0m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.0m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.0m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.0m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.0m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.0m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.0m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.0m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.0m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.0m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.0m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.0m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.0m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.0m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.0m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.0m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.0m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.1m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.1m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.1m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.1m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.1m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.1m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.1m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.1m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.1m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.1m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.1m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.1m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.1m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.1m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.1m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.1m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.1m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.1m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.1m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.1m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.1m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.1m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.1m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.1m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.2m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.2m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.2m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.2m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.2m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.2m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.2m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.2m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.2m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.2m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.2m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.2m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.2m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.2m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.2m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.2m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.2m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.2m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.2m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.2m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.2m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.2m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.2m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.2m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.3m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.3m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.3m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.3m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.3m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.3m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.3m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.3m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.3m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.3m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.3m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.3m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.3m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.3m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.3m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.3m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.3m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.3m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.3m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.3m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.3m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.3m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.3m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.3m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.4m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.4m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.4m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.4m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.4m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.4m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.4m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.4m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.4m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.4m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.4m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.4m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.4m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.4m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.4m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.4m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.4m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.4m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.4m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.4m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.4m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.4m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.4m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.4m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.5m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.5m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.5m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.5m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.5m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.5m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.5m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.5m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.5m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.5m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.5m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.5m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.5m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.5m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.5m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.5m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.5m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.5m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.5m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.5m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.5m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.5m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.5m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.5m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.6m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.6m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.6m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.6m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.6m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.6m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.6m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.6m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.6m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.6m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.6m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.6m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.6m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.6m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.6m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.6m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.6m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.6m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.6m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.6m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.6m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.6m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.6m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.6m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.7m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.7m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.7m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.7m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.7m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.7m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.7m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.7m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.7m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.7m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.7m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.7m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.7m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.7m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.7m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.7m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.7m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.7m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.7m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.7m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.7m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.7m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.7m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.7m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.8m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.8m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.8m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.8m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.8m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.8m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.8m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.8m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.8m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.8m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.8m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.8m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.8m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.8m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.8m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.8m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.8m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.8m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.8m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.8m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.8m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.8m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.8m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.8m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.9m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.9m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.9m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.9m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.9m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.9m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.9m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.9m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.9m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.9m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.9m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.9m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.9m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.9m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.9m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.9m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.9m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (2.9m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.9m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (2.9m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.9m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (2.9m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.9m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (2.9m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.0m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.0m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.0m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.0m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.0m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.0m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.0m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.0m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.0m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.0m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.0m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.0m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.0m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.0m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.0m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.0m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.0m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.0m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.0m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.0m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.0m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.0m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.0m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.0m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.1m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.1m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.1m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.1m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.1m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.1m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.1m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.1m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.1m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.1m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.1m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.1m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.1m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.1m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.1m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.1m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.1m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.1m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.1m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.1m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.1m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.1m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.1m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.1m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.2m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.2m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.2m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.2m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.2m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.2m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.2m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.2m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.2m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.2m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.2m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.2m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.2m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.2m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.2m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.2m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.2m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.2m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.2m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.2m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.2m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.2m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.2m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.2m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.3m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.3m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.3m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.3m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.3m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.3m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.3m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.3m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.3m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.3m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.3m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.3m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.3m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.3m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.3m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.3m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.3m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.3m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.3m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.3m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.3m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.3m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.3m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.3m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.4m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.4m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.4m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.4m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.4m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.4m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.4m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.4m)[A[A[A[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.4m)[A
+[w0] default_ace_learnable_fs0_mse_norm_gcn (3.4m)[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.4m)[A[A
+
+[w1] default_ace_learnable_fs0_mse_norm_sage (3.4m)[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.4m)[A[A[A
+
+
+[w2] default_none_mse_plain_gcn (3.4m)[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.4m)[A[A[A[A
+
+
+
+[w3] default_none_mse_pre_gat (3.4m)[A[A[A[A
