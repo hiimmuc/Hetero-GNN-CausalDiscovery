@@ -216,4 +216,4 @@ VoiceGeneration/generated/
 *.npy
 *.mp3
 *.wav
-*.mp4
+*.mp4sweep_v3_*.out

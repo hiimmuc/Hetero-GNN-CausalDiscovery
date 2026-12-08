@@ -7,7 +7,7 @@ declare -A REPO=( [namdp15-d]="Workspace/Personal/IEEE-TAC/workspace/APMV-exp3-v
   [anhdh35-d]="Workspace/Personal/APMV-exp3-v3" )
 declare -A PYBIN=( [namdp15-d]="~/miniconda3/envs/eHMI/bin" [namdp15-d1]="~/Workspace/Personal/APMV-exp3/.venv/bin"
   [datbq4-d]="~/miniconda3/envs/eHMI/bin" [anhdh35-d]="~/miniconda3/envs/eHMI/bin" )
-declare -A WORKERS=( [namdp15-d]=10 [namdp15-d1]=10 [datbq4-d]=10 [anhdh35-d]=20 )
+declare -A WORKERS=( [namdp15-d]=18 [namdp15-d1]=20 [datbq4-d]=21 [anhdh35-d]=42 )
 M=Experiment3/Workspace/Models
 cmd=${1:?usage}; shift; machines=${*:-namdp15-d namdp15-d1 datbq4-d anhdh35-d}
 run() { local m=$1; shift; if [ "$m" = namdp15-d ]; then bash -c "$*"; else ssh -o BatchMode=yes "$m" "$*"; fi; }
