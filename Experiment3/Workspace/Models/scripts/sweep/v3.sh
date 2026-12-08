@@ -38,7 +38,7 @@ for m in $machines; do
     run $m "for i in 1 2 3; do pkill -f '[r]un_sweep.py'; pkill -f '[s]rc/main.py train'; pkill -f '[r]un_causal_discovery'; sleep 2; done; echo stopped" ;;
   collect)  # pull manifests to the local worktree: checkpoints/v3_collected/<machine>/
     mkdir -p "$SRC/$M/checkpoints/v3_collected/$m"
-    [ "$m" = namdp15-d ] && { cp "$SRC/$M"/checkpoints/sweep_v3_*_"$m"/manifest.jsonl "$SRC/$M/checkpoints/v3_collected/$m/" 2>/dev/null; continue; }
-    rsync -a --include='sweep_v3_*/' --include='manifest.jsonl' --exclude='*' "$m:$repo/$M/checkpoints/" "$SRC/$M/checkpoints/v3_collected/$m/" ;;
+    src=$m:$repo/$M/checkpoints/; [ "$m" = namdp15-d ] && src=$SRC/$M/checkpoints/
+    rsync -a --include='sweep_v3_*/' --include='manifest.jsonl' --exclude='*' "$src" "$SRC/$M/checkpoints/v3_collected/$m/" ;;
   esac
 done
