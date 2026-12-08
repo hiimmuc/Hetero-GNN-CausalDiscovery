@@ -125,6 +125,6 @@ NDCG@K, Hit@K, and AUC.
 
 ## Git
 
-`Experiment3` is committed at the repo root alongside `manuscripts/` and
+`Experiment3` is committed at the repo root alongside
 `environment.yml`. Remember the GHCF submodule when committing — changes there are a
 separate concern from the main project.
