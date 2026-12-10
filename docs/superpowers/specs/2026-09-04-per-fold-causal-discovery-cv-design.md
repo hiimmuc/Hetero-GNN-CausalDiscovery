@@ -1,9 +1,9 @@
 # Per-fold causal discovery in cross-validation
 
-**Date:** 2026-09-04 (rev. 2026-09-08 — explicit precompute step)
+**Date:** 2026-09-04 (rev. 2026-09-08, explicit precompute step)
 **Status:** implemented in `8fda238` (commit also fixes a pre-existing int64
 truncation of normalized interaction targets in the dataloader)
-**Scope:** `Experiment3/Workspace/Models/` — cross-validation path only
+**Scope:** `Experiment3/Workspace/Models/`, cross-validation path only
 
 ## Problem
 
@@ -13,8 +13,8 @@ GNN's SEM head, and its z-score stats (`lingam_causal_model_normalization_stats.
 also normalize the `RATING` / `VOICE_QUALITY` / `SUBJECTIVE_FEELING` interaction
 targets.
 
-`cross_validation.py` then splits **users** into K folds. Every fold's SEM head —
-weights and normalization — has already seen the rows belonging to that fold's
+`cross_validation.py` then splits **users** into K folds. Every fold's SEM head , 
+weights and normalization, has already seen the rows belonging to that fold's
 held-out users. The `--causal` / `--ace` CV metrics are therefore optimistically
 biased relative to a plain GHCF run whose adjacency, features and normalization
 are all fold-local (the GNN message-passing graph is already rebuilt per fold via
@@ -23,7 +23,7 @@ are all fold-local (the GNN message-passing graph is already rebuilt per fold vi
 ## Goal
 
 Split the dataset into K folds **first**, run DirectLiNGAM + bootstrap once per
-fold on that fold's **training** participants (→ K artifact sets
+fold on that fold's **training** participants (-> K artifact sets
 `A_train_fold_1 … A_train_fold_K`, separate files), then have every CV / sweep
 training run consume the artifact matching the fold it is currently on. Both the
 SEM head and the interaction-target normalization become fully fold-local. The
@@ -46,7 +46,7 @@ fitting at all.
 
 ### Components and responsibilities
 
-1. **`CausalModel.load_data()` — row filter seam (new, small).**
+1. **`CausalModel.load_data()`, row filter seam (new, small).**
    New optional constructor/attribute `participant_ids: set | None`. When set,
    `load_data()` filters the dataframe to `df["Participant ID"].isin(participant_ids)`
    immediately after `pd.read_excel`, before feature selection and normalization.
@@ -55,14 +55,14 @@ fitting at all.
 
 2. **Shared fold split (new, in `cross_validation.py`).**
    Extract the KFold/StratifiedKFold call out of `split_interactions` into a
-   private helper `_fold_index_splits(users_array, activity_values | None)` →
+   private helper `_fold_index_splits(users_array, activity_values | None)` ->
    `list[(train_idx, val_idx)]` (seed `RANDOM_SEED`, `np.digitize` on activity
    terciles when stratified). `split_interactions` keeps its exact current
    behavior by delegating to it.
    New public `CrossValidationSplitter.split_participant_ids(df)`:
    - builds `user_to_idx` from `df["Participant ID"].unique()` (same
      first-appearance order the dataloader uses), `users = list(set(indices))`,
-     activity = per-user `RATING`-row count — **identical construction to
+     activity = per-user `RATING`-row count, **identical construction to
      `split_interactions`**;
    - calls the same `_fold_index_splits` helper;
    - returns `list[set[participant_id]]` (K **training**-ID sets) by mapping
@@ -72,11 +72,11 @@ fitting at all.
    `sweep_20260904_173056`** (no re-partitioning), so per-fold results stay
    comparable to that sweep.
 
-3. **`run_causal_discovery.py --cv` — the precompute entrypoint (new mode).**
+3. **`run_causal_discovery.py --cv`, the precompute entrypoint (new mode).**
    New flags: `--cv`, `--n_folds` (default `CV_CONFIG["n_folds"]`), `--stratified`
    / `--no-stratified`, `--causal_jobs` (default `CV_CAUSAL_JOBS`).
    Steps:
-   1. Read `DATABASE_PATH` (`database.xlsx`); `split_participant_ids(df)` → K
+   1. Read `DATABASE_PATH` (`database.xlsx`); `split_participant_ids(df)` -> K
       training-ID sets.
    2. Compute `key` (below). Target dir `causal_fold_cache/<key>/`.
    3. For each fold `i` (skip if `fold_i/models/…_robust_model_data.npy` already
@@ -97,10 +97,10 @@ fitting at all.
         folds: [{idx, n_train_participants, train_participant_ids, artifact_path,
                  causal_order, n_edges}]}`.
    The standalone `run_causal_discovery.py` (no `--cv`) is byte-for-byte
-   unchanged — it still writes the global artifact to `causal_outputs/`.
+   unchanged, it still writes the global artifact to `causal_outputs/`.
 
    **Cache key & location.** Location `checkpoints/causal_fold_cache/<key>/`
-   (fixed path, *not* `causal_outputs/`, *not* per-sweep — so one precompute
+   (fixed path, *not* `causal_outputs/`, *not* per-sweep, so one precompute
    serves every later CV run and every sweep).
    `key = sha1(SET + "|" + str(n_folds) + "|" + str(stratified) + "|"
               + str(RANDOM_SEED) + "|" + causal_config_file_bytes).hexdigest()[:16]`.
@@ -125,9 +125,9 @@ fitting at all.
    - Compute `key`; `cache = checkpoints/causal_fold_cache/<key>/`.
    - If `cache/folds_manifest.json` exists, assert `train_ids_i` equals the
      manifest's `folds[i].train_participant_ids` (guards against a drifted
-     splitter or a stale cache). Mismatch → hard error naming both sets.
+     splitter or a stale cache). Mismatch -> hard error naming both sets.
    - Per fold `i`, resolve `art_i = cache/fold_i/models/lingam_causal_model_robust_model_data.npy`.
-     If missing → build that one fold in place (`CausalModel(participant_ids=train_ids_i)`)
+     If missing -> build that one fold in place (`CausalModel(participant_ids=train_ids_i)`)
      under `cache/fold_i/.lock` (atomic `O_CREAT|O_EXCL`, stale-steal after
      `CV_CAUSAL_LOCK_TIMEOUT`), then log the full
      `run_causal_discovery.py --cv --n_folds K …` command that would precompute
@@ -136,7 +136,7 @@ fitting at all.
      checkpoint) and set `fold_args.causal_path` to that copy.
 
 6. **Fold-local interaction normalization (`cross_validation.py`).**
-   The CV dataset is still built once with the **global** stats — an invertible
+   The CV dataset is still built once with the **global** stats, an invertible
    affine transform. `run()` keeps `self._global_norm_lookup = {col: (g_mean, g_std)}`.
    In `run_fold`, before building `fold_train_data` / `fold_val_data`, for each
    interaction type in `{RATING, VOICE_QUALITY, SUBJECTIVE_FEELING}` and each
@@ -168,19 +168,19 @@ database.xlsx ── split_participant_ids(df) ── [ids_1, …, ids_K]
     │
 for i in 1..K:
     CausalModel(participant_ids=ids_i).run_complete_analysis()
-        → checkpoints/causal_fold_cache/<key>/fold_i/{models/…_robust_model_data.npy,
+        -> checkpoints/causal_fold_cache/<key>/fold_i/{models/…_robust_model_data.npy,
                                                       …_normalization_stats.csv}
     │
-    → checkpoints/causal_fold_cache/<key>/folds_manifest.json
+    -> checkpoints/causal_fold_cache/<key>/folds_manifest.json
 ```
 
 **Each CV run / sweep trial:**
 ```
-load_data() ── dataset built once, global stats → self._global_norm_lookup
-split_interactions() ── K (train, val) by user;  key → cache dir; assert manifest split matches
+load_data() ── dataset built once, global stats -> self._global_norm_lookup
+split_interactions() ── K (train, val) by user;  key -> cache dir; assert manifest split matches
 for each fold i:
     art_i    = cache/fold_i/…_robust_model_data.npy      (build-in-place only if missing)
-    copy     → cv_dir/fold_{i+1}/causal/
+    copy     -> cv_dir/fold_{i+1}/causal/
     f_lookup = read cv_dir/fold_{i+1}/causal/…_normalization_stats.csv
     train/val interactions ── renormalize RATING/VQ/SF via (g_*, f_*)
     fold_args = copy(args); fold_args.causal_path = cv_dir/fold_{i+1}/causal/…_robust_model_data.npy
@@ -190,31 +190,31 @@ for each fold i:
 ### New config / CLI
 
 `configs/config.py`:
-- `CV_CAUSAL_JOBS = 1` — joblib workers for the per-fold bootstrap
+- `CV_CAUSAL_JOBS = 1`, joblib workers for the per-fold bootstrap
 - `CV_CAUSAL_LOCK_TIMEOUT = 1800` (seconds; stale-lock steal threshold)
 - `CV_CAUSAL_MIN_FOLD_ROWS = 100` (warn below this)
 - `CV_CAUSAL_CACHE_DIR = "checkpoints/causal_fold_cache"` (relative to Models/)
 
 `run_causal_discovery.py` argparse:
-- `--cv` — precompute mode
+- `--cv`, precompute mode
 - `--n_folds` (int, default `CV_CONFIG["n_folds"]`)
 - `--stratified` / `--no-stratified` (default `CV_CONFIG["stratified"]`)
 - `--causal_jobs` (int, default `CV_CAUSAL_JOBS`)
 
 `utility/parser.py` (`add_cv_arguments`):
-- `--cv_global_causal` (`store_true`, default off) — force the single shared
+- `--cv_global_causal` (`store_true`, default off), force the single shared
   `--causal_path` artifact for all folds
-- `--cv_causal_jobs` (int, default `CV_CAUSAL_JOBS`) — passed through when a CV
+- `--cv_causal_jobs` (int, default `CV_CAUSAL_JOBS`), passed through when a CV
   run has to build a missing fold in place
 
 `scripts/sweep/run_sweep.py` (`run_optuna.py` since removed):
-- `--skip_causal_precompute` (`store_true`) — don't run the up-front precompute
+- `--skip_causal_precompute` (`store_true`), don't run the up-front precompute
 
 ### Outputs / bookkeeping
 
-- `checkpoints/causal_fold_cache/<key>/fold_i/` — the K artifact sets (robust
+- `checkpoints/causal_fold_cache/<key>/fold_i/`, the K artifact sets (robust
   model data + normalization stats; `save_graphs` off).
-- `checkpoints/causal_fold_cache/<key>/folds_manifest.json` — key, split
+- `checkpoints/causal_fold_cache/<key>/folds_manifest.json`, key, split
   params, and per-fold `{train_participant_ids, artifact_path, causal_order,
   n_edges}`.
 - Each CV run copies its folds' artifact sets into `<cv_dir>/fold_{i}/causal/`
@@ -228,7 +228,7 @@ for each fold i:
 The precompute is **exactly K DirectLiNGAM + 5000-sample bootstrap fits**, run
 once, serially (`CV_CAUSAL_JOBS=1` by default to stay friendly under an
 already-parallel sweep; raise `--causal_jobs` for a standalone precompute). At
-K=5 that is ~5× the current single offline discovery — tens of minutes, one time.
+K=5 that is ~5× the current single offline discovery, tens of minutes, one time.
 Every subsequent CV run and every one of the sweep's 99 trials then does **zero**
 causal fitting: it reads `fold_i/…_robust_model_data.npy` and copies it
 (sub-second). Re-running the precompute is a no-op once `fold_i/` exists (per-fold
@@ -244,7 +244,7 @@ a new `<key>` and its own K fits.
   `idx_to_user`.
 - Cache key: unchanged for the same split params; changes on any of SET,
   n_folds, stratified, seed, n_sampling, causal_config bytes.
-- Normalization round-trip: `g → raw → fold` recovers raw within 1e-9;
+- Normalization round-trip: `g -> raw -> fold` recovers raw within 1e-9;
   `f_* == g_*` ⇒ identity transform.
 - Manifest guard: a `folds_manifest.json` whose `train_participant_ids` disagree
   with a freshly computed split ⇒ hard error.
@@ -278,7 +278,7 @@ a new `<key>` and its own K fits.
 ## Out of scope
 
 - `train.py` single-split path.
-- Per-fold re-discovery of user/item **features** (fold-independent by design —
+- Per-fold re-discovery of user/item **features** (fold-independent by design , 
   they come from questionnaire data, not interactions).
 - Changing `n_sampling` or the bootstrap/robustness logic.
 - The offline global artifact layout under `causal_outputs/`.
@@ -289,7 +289,7 @@ a new `<key>` and its own K fits.
   folds mismatch. Mitigated by making the latter the single implementation and by
   the manifest assertion in the CV run.
 - **Precompute skipped, sweep cold.** Falls back to per-fold build-in-place under
-  a lock — correct but serialises the first trial's folds across workers.
+  a lock, correct but serialises the first trial's folds across workers.
   `run_sweep.py` runs the precompute up front to avoid this.
 - **Stale lock after a crash.** `CV_CAUSAL_LOCK_TIMEOUT` steal.
 - **Tiny fold train sets.** ~24 participants for 5-fold ⇒ ~800 rows; LiNGAM on 15

@@ -263,7 +263,6 @@ def main():
         "--sweep_id", type=str, default=None, help="Resume an existing sweep dir name"
     )
     parser.add_argument("--workers", type=int, default=16)
-    parser.add_argument("--threads", type=int, default=None, help="Threads per job (default: cpus // workers)")
     parser.add_argument(
         "--limit", type=int, default=None, help="Only run the first N configs (testing)"
     )
@@ -328,7 +327,7 @@ def main():
 
     completed = load_completed_tags(manifest_path)
     pending = [c for c in grid if c["tag"] not in completed]
-    threads_per_worker = args.threads or max(1, (os.cpu_count() or args.workers) // args.workers)
+    threads_per_worker = max(1, (os.cpu_count() or args.workers) // args.workers)
     print(f"Sweep dir: {sweep_dir}")
     print(f"Total: {len(grid)}  Already done: {len(completed)}  Pending: {len(pending)}")
     print(f"Workers: {args.workers}  Threads/worker: {threads_per_worker}")

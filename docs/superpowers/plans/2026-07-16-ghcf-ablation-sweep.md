@@ -1,4 +1,4 @@
-> **Historical.** `grid.py`, `run_optuna.py`, `search_space.py` and `SEEDS_RERUN.md` described here were removed; the sweep now uses `scripts/sweep/grid_selective.py` + `v3.sh` (see `src/README.md`, "Sweeps").
+> **Historical.** `grid.py`, `run_optuna.py`, `search_space.py` and `SEEDS_RERUN.md` described here were removed; the sweep now uses `scripts/sweep/grid_selective.py` and `run_sweep.py` (see `src/README.md`, "Sweeps").
 
 # GHCF Ablation Sweep Implementation Plan
 
@@ -24,16 +24,16 @@ and identifiable under parallel execution. A final notebook loads the manifest a
 
 - All commands run from `Experiment3/Workspace/Models/` (paths in `config.py` are resolved relative to it).
 - CV settings for every config: `--cv --n_folds 5 --stratified --cv_epochs 500 --patience 50` (per user request).
-- `NORMALIZE_INTERACTIONS` stays enabled (default) for every config — required by causal/ace, and required
+- `NORMALIZE_INTERACTIONS` stays enabled (default) for every config, required by causal/ace, and required
   for `RATING_THRESHOLD = 0.0` to mean "above-average rating" rather than "almost everything" (verified:
   RATING is z-scored when normalization is on; the threshold is read identically by `train.py`'s hybrid-loss
   BPR positive/negative split and `batch_processing.py`'s ranking-metric ground truth).
 - Batch size (16) and learning rate (0.001, AdamW + cosine annealing) stay at the repo's existing
-  `config.py` defaults for every config — held constant so the sweep isolates architecture/loss/adjacency
+  `config.py` defaults for every config, held constant so the sweep isolates architecture/loss/adjacency
   effects instead of confounding them with per-config tuning. Verified via smoke test: converges cleanly
   (~epoch 55 early stop) with no divergence.
-- 16 parallel workers (user's explicit choice, accepting CPU oversubscription — 32 cores, ~4 internal
-  workers per job — as a wall-clock ceiling rather than throughput-optimal).
+- 16 parallel workers (user's explicit choice, accepting CPU oversubscription, 32 cores, ~4 internal
+  workers per job, as a wall-clock ceiling rather than throughput-optimal).
 - Disk is not a concern: a 2-fold smoke run used ~2.9MB; 1080 configs × 5 folds is estimated well under 10GB
   against 359GB free.
 
@@ -43,13 +43,13 @@ and identifiable under parallel execution. A final notebook loads the manifest a
 |---|---|---|
 | `interaction_set` | `default` (all 4 types), `single` (RATING only), `multiple` (RATING+BFI_PERCEPTION) | always |
 | `causal_mode` | `none`, `causal` (GHCF_CE), `ace_learnable`, `ace_fixed_5050`, `ace_fixed_7030`, `ace_fixed_3070` | `causal`/`ace_*` only valid when `BFI_PERCEPTION` is in `interaction_set` (i.e. `default`/`multiple`; code raises `ValueError` otherwise for `GHCF_CE`/`GHCF_ACE`) |
-| `bound_bfi` | `True`, `False` | only when `BFI_PERCEPTION` present (`default`/`multiple`); collapses to a single "n/a" value for `single` (flag is a no-op there — `GHCF.py:386` only reads it for the `BFI_PERCEPTION` head) |
+| `bound_bfi` | `True`, `False` | only when `BFI_PERCEPTION` present (`default`/`multiple`); collapses to a single "n/a" value for `single` (flag is a no-op there, `GHCF.py:386` only reads it for the `BFI_PERCEPTION` head) |
 | `freeze_sem` | `True`, `False` | only when `causal_mode != none` (no SEM head otherwise); collapses to a single "n/a" value for `causal_mode=none` |
 | `loss` | `mse`, `hybrid` | always |
 | `adj_type` | `pre`, `norm`, `mean`, `plain` | always |
 | `gnn_type` | `gcn`, `sage`, `gat` | always, full factorial (user's explicit choice over the smaller "backbone-only" option) |
 
-Resulting counts: `single` = 1×1×1×2×4×3 = 24; `default` = (2×1 + 4×2×2 + 4×2×2×... see below) — computed
+Resulting counts: `single` = 1×1×1×2×4×3 = 24; `default` = (2×1 + 4×2×2 + 4×2×2×... see below), computed
 programmatically in Task 2, expected total **1080** (single: 24, default: 528, multiple: 528).
 
 ACE fixed-blend weights (`ace_fixed_5050`/`_7030`/`_3070`) map to `--ace_w_mlp`/`--ace_w_causal` of
@@ -106,7 +106,7 @@ In `src/cross_validation.py`, replace `setup_cv_directory`:
         self.cv_dir.mkdir(parents=True, exist_ok=True)
 ```
 
-(rest of the method — writing `cv_config.json` — is unchanged)
+(rest of the method, writing `cv_config.json`, is unchanged)
 
 - [ ] **Step 3: Verify with a real smoke run**
 
@@ -281,7 +281,7 @@ python scripts/sweep/grid.py
 ```
 
 Expected: `Total configs: 1080` and `Unique tags: 1080` (no assertion error). If the count differs, recheck
-the pruning rules against the table above before proceeding — do not adjust the expected number without
+the pruning rules against the table above before proceeding, do not adjust the expected number without
 re-deriving it by hand first.
 
 - [ ] **Step 3: Commit**
@@ -492,7 +492,7 @@ expected CLI flags for that tag (e.g. an `ace_fixed_7030` tag should show
 rm -rf checkpoints/sweep_smoketest checkpoints/cv_smoketest_*
 ```
 
-(Only remove `sweep_smoketest`/`cv_smoketest_*` — never a broader `checkpoints/*` glob.)
+(Only remove `sweep_smoketest`/`cv_smoketest_*`, never a broader `checkpoints/*` glob.)
 
 ---
 

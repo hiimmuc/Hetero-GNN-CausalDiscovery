@@ -1,17 +1,15 @@
 # CLAUDE.md
 
-Guidance for Claude Code in this repository.
-
 ## Scope
 
 Workspace for **Experiment 3**, an eHMI (external HMI) voice-perception study: stimuli, raw
-data, EDA, feature engineering, and the main code — a GNN + causal-discovery recommender that
+data, EDA, feature engineering, and the main code, a GNN + causal-discovery recommender that
 models how listeners perceive synthesized eHMI voices.
 
-- `Experiment3/Workspace/Models/` — the modeling code; **all engineering work happens here**.
+- `Experiment3/Workspace/Models/`: the modeling code; **all engineering work happens here**.
   `src/README.md` is the authoritative reference; read it first.
-- `Experiment3/Workspace/EDA/`, `FeatureEngineering/` — notebooks and one-off scripts.
-- `Experiment3/Workspace/Models/archive/GHCF/` — git submodule of the upstream implementation
+- `Experiment3/Workspace/EDA/`, `FeatureEngineering/`: notebooks and one-off scripts.
+- `Experiment3/Workspace/Models/archive/GHCF/`: git submodule of the upstream implementation
   (`chenchongthu/GHCF`). Read-only; do not edit.
 
 ## Environment
@@ -39,9 +37,8 @@ python src/cross_validation.py --analyze <cv_run_dir>
 `--causal` and `--ace` are mutually exclusive, need the artifacts from
 `run_causal_discovery.py`, and need `NORMALIZE_INTERACTIONS` (default on).
 
-Sweeps (`scripts/sweep/`): `run_sweep.py` runs a grid (`grid_selective.py`, 99 configs) over
-`--mode cv|single|nosplit` with a resumable manifest. `v3.sh` + `balance_v3.py` dispatched the
-v3 sweep across machines. See `src/README.md` → Sweeps.
+Sweeps: `python scripts/sweep/run_sweep.py --grid_module grid_selective --mode cv|single|nosplit`
+runs the 99-config grid with a resumable manifest (`src/README.md`, Sweeps).
 
 ## Architecture
 
@@ -49,8 +46,8 @@ A causal DAG is discovered **offline**, then embedded in the GNN as a **differen
 so ranking losses back-propagate through the causal structure.
 
 1. **Causal discovery** (`models/CausalModel.py`, `run_causal_discovery.py`): LiNGAM
-   (`configs/causal_config.yaml`) on BFI-TIPI differences → mediators (MOS-X2 voice quality, SQ
-   subjective quality) → Rating, with prior knowledge and bootstrap. Writes to `causal_outputs/`.
+   (`configs/causal_config.yaml`) on BFI-TIPI differences, then mediators (MOS-X2 voice quality, SQ
+   subjective quality), then Rating, with prior knowledge and bootstrap. Writes to `causal_outputs/`.
 2. **Recommender** (`models/GHCF*.py`, `train.py`): GNN over a user-item graph with four
    relations (`RATING`, `BFI_PERCEPTION`, `VOICE_QUALITY`, `SUBJECTIVE_FEELING`).
    `CausalHead.SEMHead` is a linear SEM masked to the DAG, evaluated in causal order;
@@ -73,7 +70,7 @@ selection, early stopping and best-fold choice.
 
 ## Data and outputs
 
-- `data/<SET>/database.xlsx` (+ `database_similarity.xlsx` for causal discovery) → loaded by
+- `data/<SET>/database.xlsx` (+ `database_similarity.xlsx` for causal discovery), loaded by
   `utility/dataloader.py`; processed tensors cached under `data/processed_*`.
 - `checkpoints/` (gitignored): `sweep_v3/{cv,single,nosplit}/<tag>/` current sweep results with
   a `manifest.jsonl` per mode; `causal_fold_cache/`; `archive/` pre-correction results kept
