@@ -342,10 +342,10 @@ def plot_comparison(runs, mean, std, per_fold, out_dir):
 
     fig, ax = plt.subplots(1, 3, figsize=(17, 3.6))
     for i, n in enumerate(names):
-        v = per_fold.loc[n]["recall@10"].values
+        v = per_fold.loc[n]["ndcg@5"].values
         ax[0].plot(range(1, len(v) + 1), v, marker="o", color=COLORS[i], label=n)
     ax[0].set_xlabel("fold")
-    ax[0].set_title("recall@10 per fold (paired)")
+    ax[0].set_title("ndcg@5 per fold (paired)")
     ax[0].legend(fontsize=7)
     mean["auc"].plot.bar(ax=ax[1], yerr=std["auc"], color=COLORS[: len(names)], rot=15, capsize=3)
     ax[1].set_title("AUC")

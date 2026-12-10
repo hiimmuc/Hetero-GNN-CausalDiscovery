@@ -1,2 +1,0 @@
-bound_bfi,mean_precision@10_mean,mean_precision@10_std,mean_precision@10_count,mean_recall@10_mean,mean_recall@10_std,mean_recall@10_count,mean_ndcg@10_mean,mean_ndcg@10_std,mean_ndcg@10_count,mean_hit@10_mean,mean_hit@10_std,mean_hit@10_count,mean_auc_mean,mean_auc_std,mean_auc_count
-True,0.45010582010582006,0.028143738259139427,90,0.31949569060528143,0.01132710738677477,90,0.7391028453958819,0.02132974939004665,90,0.9961904761904762,0.011291310557541822,90,0.6027309861564499,0.005145534154814856,90

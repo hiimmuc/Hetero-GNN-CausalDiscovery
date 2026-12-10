@@ -215,14 +215,18 @@ existing run's results and generates/displays the report and per-fold plots.
 
 ## Data and Outputs
 
-- **Input** — `data/database.xlsx` (and `database_similarity.xlsx` for causal
-  discovery) with user features (demographics, TIPI/BFI personality), item
+- **Input** — `data/<SET>/database.xlsx` (and `database_similarity.xlsx` for causal
+  discovery; `SET` in `config.py`, default `35`) with user features (demographics, TIPI/BFI personality), item
   features (eHMI gender, content type, character), and the recorded
   interactions. Preprocessed interaction tensors are cached under
   `data/processed_*`.
 - **Training output** — per-run directory under `checkpoints/` containing model
   checkpoints (`best_state.pth`, `last_state.pth`), TensorBoard logs, and a JSON
-  config snapshot.
+  config snapshot. Layout (gitignored): `sweep_v3/{cv,single,nosplit}/<tag>/` with a
+  `manifest.jsonl` per mode (current results), `causal_fold_cache/` (per-fold causal
+  artifacts), `archive/` (pre-correction v2 summaries, final-run exports, paper figures).
+- **Best-epoch metric** — `SELECTION_METRIC` (`ndcg@5`) in `config.py` drives epoch
+  selection, early stopping and best-fold choice.
 - **Evaluation output** — Precision@K, Recall@K, NDCG@K, Hit@K, and AUC.
 - **Causal output** — adjacency matrices, normalization statistics, causal-graph
   figures, and model-fit/evaluation spreadsheets under `causal_outputs/`.
@@ -247,8 +251,16 @@ matplotlib/seaborn, and the causal-discovery stack (`lingam`, `joblib`,
 - `run_sweep.py --grid_module <name> --mode cv|single|nosplit [--seed N --workers N --shard i/n]`
   — GPU-aware worker pool; resumes from `checkpoints/sweep_<id>/manifest.jsonl`.
 - `plan_v3.py` + `v3.sh prep|start|status|stop|collect` — static multi-machine split
-  (`plan_v3/<machine>/<mode>.tags`) and driver for the v3 sweep (selection metric
-  `SELECTION_METRIC` in `config.py`).
+  (`plan_v3/<machine>/<mode>.tags`) and driver for the v3 sweep.
+- `balance_v3.py checkpoints/archive/v2` — work-stealing balancer: idle machines take the
+  unstarted tail of the busiest queue, then it runs `v3.sh collect` when all configs finish.
+  Reads v2 per-config wall times from `<mode>/manifest.jsonl`.
+
+Notebooks (`notebooks/`): `quickstart.ipynb` runs the pipeline end to end;
+`sweep_analysis.ipynb` summarises `checkpoints/sweep_v3`; `plots.ipynb` redraws the archived
+paper figures.
+
+Tests: `src/tests/test_cv_causal.py` (pytest, run from `Models/`).
 
 ## Reference
 

@@ -5,7 +5,7 @@ not-yet-started tail of the busiest machine's queue and runs it as an extra swee
 `v3_<mode>_<thief>_s<n>`. The donor's own process still holds the stolen tags in memory,
 so the balancer kills the donor's duplicate if it ever launches one.
 Exits when every config is done; then pulls manifests with v3.sh collect.
-Usage: python balance_v3.py <v2_checkpoints_dir> [tick_seconds]
+Usage: python balance_v3.py <v2_dir (checkpoints/archive/v2)> [tick_seconds]
 """
 
 import json
@@ -78,7 +78,7 @@ def queue(m, mode):
 def main():
     v2, tick = Path(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 120
     hours = {(mode, r["tag"]): r["wall_time_s"] / 3600
-             for mode in MODES for r in map(json.loads, open(v2 / f"sweep_v2_{mode}" / "manifest.jsonl"))}
+             for mode in MODES for r in map(json.loads, open(v2 / mode / "manifest.jsonl"))}
     all_tags = {mode: {t for m in CFG for t in queue(m, mode)} for mode in MODES}
     st = json.loads(STATE.read_text()) if STATE.exists() else {"stolen": {}, "n": 0}
     t0, done0 = time.time(), None

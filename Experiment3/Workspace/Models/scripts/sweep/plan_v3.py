@@ -2,7 +2,7 @@
 
 Greedy LPT on estimated hours (wall times from the v2 manifests) divided by machine
 weight. Writes plan_v3/<machine>/<mode>.tags, longest job first. Run once; commit output.
-Usage: python plan_v3.py <v2_checkpoints_dir>
+Usage: python plan_v3.py <v2_dir (checkpoints/archive/v2)>
 """
 
 import json
@@ -15,7 +15,7 @@ MODES = ("cv", "single", "nosplit")
 v2 = Path(sys.argv[1])
 jobs = []
 for mode in MODES:
-    for line in open(v2 / f"sweep_v2_{mode}" / "manifest.jsonl"):
+    for line in open(v2 / mode / "manifest.jsonl"):
         r = json.loads(line)
         jobs.append((r["wall_time_s"] / 3600, mode, r["tag"]))
 jobs.sort(reverse=True)

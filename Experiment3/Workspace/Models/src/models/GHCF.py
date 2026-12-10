@@ -119,7 +119,7 @@ class GHCF(nn.Module):
                 components = INTERACTION_TYPES[interaction_type]["columns"]
                 self.interaction_components[interaction_type] = components
 
-                for comp_idx, component in enumerate(components):
+                for comp_idx in range(len(components)):
                     self.component_to_relation_idx[(interaction_type, comp_idx)] = total_relations
                     total_relations += 1
             else:
